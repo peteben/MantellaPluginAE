@@ -1,6 +1,6 @@
-# CommonLibF4 Plugin Template
+# Mantella plugin Fallout 4 AE version
 
-This is a basic plugin template using CommonLibF4.
+Plugin required by Mantella Fallout 4
 
 ### Requirements
 * [XMake](https://xmake.io) [3.0.0+]
