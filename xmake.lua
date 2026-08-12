@@ -7,6 +7,7 @@ set_version("0.0.0")
 set_license("GPL-3.0")
 set_languages("c++23")
 set_warnings("allextra")
+set_runtimes("MT")
 
 -- add common rules
 add_rules("mode.debug", "mode.releasedbg")
@@ -19,8 +20,8 @@ add_rules("plugin.vsxmake.autoupdate")
                 "vcpkg::xbyak","vcpkg::cpr 1.10.5", {alias = "cpr"}, "vcpkg::nlohmann-json 3.11.3", {alias= "json"})
 ]]
 
-add_requires("cpr", { alias = "cpr" } ,"curl",{ configs = { header_only = false } })
-add_requires("nlohmann-json 3.11.3", { alias = "json" })
+add_requires("cpr", { alias = "cpr", system = false } ,"libcurl", { system = false })
+add_requires("vcpkg::nlohmann-json 3.11.3", { alias = "json" })
 
 -- define targets
 target("MantellaPlugin")
@@ -29,7 +30,7 @@ target("MantellaPlugin")
         author = "peteben",
         description = "F4SE plugin for Mantella",
     })
-    add_packages("cpr", { public = true }, "json", { public = true }, "curl", { public = true }, "zlib", { public = true })
+    add_packages("cpr", { public = true }, "json", { public = true }, "libcurl", { public = true }, "zlib", { public = true })
 
     -- add src files
     add_files("src/**.cpp")
@@ -37,3 +38,8 @@ target("MantellaPlugin")
     add_includedirs("src")
     add_includedirs("include")
     set_pcxxheader("src/pch.h")
+    add_defines("_F4AE")
+
+    -- detourxs length-disassembler engine
+    add_linkdirs("src/detourxs")
+    add_links("LDE64x64")
